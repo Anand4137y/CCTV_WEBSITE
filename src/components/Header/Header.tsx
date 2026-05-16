@@ -34,7 +34,7 @@ function Header({ serviceRef, homeRef, footerRef }: HeaderRef) {
                     <ul className='flex text-white gap-4 text-sm lg:text-base lg:gap-10'>
                         <motion.li variants={item} onClick={() => scrollToRef(homeRef)} className='relative cursor-pointer after:content-[""] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-white after:transition-all after:duration-300 hover:after:w-full'>Home</motion.li>
                         <motion.li variants={item} onClick={() => scrollToRef(serviceRef)} className='relative cursor-pointer after:content-[""] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-white after:transition-all after:duration-300 hover:after:w-full'>Services</motion.li>
-                        <motion.li variants={item} className='relative cursor-pointer after:content-[""] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-white after:transition-all after:duration-300 hover:after:w-full'>About</motion.li>
+                        {/* <motion.li variants={item} className='relative cursor-pointer after:content-[""] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-white after:transition-all after:duration-300 hover:after:w-full'>About</motion.li> */}
                         <motion.li variants={item} onClick={() => scrollToRef(footerRef)} className='relative cursor-pointer after:content-[""] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-white after:transition-all after:duration-300 hover:after:w-full'>Contact</motion.li>
                     </ul>
                 </div>
