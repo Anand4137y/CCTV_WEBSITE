@@ -1,5 +1,5 @@
 "use client";
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { FaAward } from "react-icons/fa";
 import Image from 'next/image';
 import { FaClockRotateLeft } from "react-icons/fa6";
@@ -7,7 +7,7 @@ import { BiSolidCctv } from "react-icons/bi";
 import { FaUsers } from "react-icons/fa6";
 import { FaPhone, FaEnvelope, FaRegClock } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
-import { motion } from "framer-motion";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
 
 // Reusable variants
 const fadeUp = {
@@ -36,18 +36,46 @@ const fadeIn = {
 };
 
 const statsData = [
-    { icon: <FaAward className="text-3xl" />, value: "10+ Years", label: "Industry Experience" },
+    { icon: <FaAward className="text-3xl" />, target: 10, suffix: "+ Years", label: "Industry Experience" },
     { icon: <FaClockRotateLeft className="text-3xl" />, value: "24/7", label: "Active Support" },
-    { icon: <BiSolidCctv className="text-3xl" />, value: "500+", label: "Success Installations" },
-    { icon: <FaUsers className="text-3xl" />, value: "500+", label: "Happy Clients" },
+    { icon: <BiSolidCctv className="text-3xl" />, target: 500, suffix: "+", label: "Success Installations" },
+    { icon: <FaUsers className="text-3xl" />, target: 500, suffix: "+", label: "Happy Clients" },
 ];
 
 const contactItems = [
     { icon: <FaLocationDot className="text-white text-lg shrink-0" />, text: "Kottayam, Kerala" },
     { icon: <FaPhone className="text-white text-lg shrink-0" />, text: "+91 95795 45770" },
-    { icon: <FaEnvelope className="text-white text-lg shrink-0" />, text: "info@securevision.com" },
-    { icon: <FaRegClock className="text-white text-lg shrink-0" />, text: "Mon–Sat: 9:00 AM – 10:00 PM" },
+    { icon: <FaEnvelope className="text-white text-lg shrink-0" />, text: "solutionsply2025@gmail.com" },
+    { icon: <FaRegClock className="text-white text-lg shrink-0" />, text: "Mon–Sat: 9:00 AM – 05:00 PM" },
 ];
+
+const CountUp = ({ target, suffix = "", duration = 2 }) => {
+    const ref = useRef(null);
+    const inView = useInView(ref, { once: true, margin: "-100px" });
+    const motionValue = useMotionValue(0);
+    const springValue = useSpring(motionValue, { duration: duration * 1000, stiffness: 80, damping: 20 });
+    const [count, setCount] = useState(0);
+
+    useEffect(() => {
+        if (inView) {
+            motionValue.set(target);
+        }
+    }, [inView, motionValue, target]);
+
+    useEffect(() => {
+        const unsubscribe = springValue.on("change", (latest) => {
+            setCount(Math.round(latest));
+        });
+        return () => unsubscribe();
+    }, [springValue]);
+
+    return (
+        <span ref={ref} className="font-medium text-lg">
+            {count}
+            {suffix}
+        </span>
+    );
+};
 
 function Footer() {
     return (
@@ -60,7 +88,7 @@ function Footer() {
                 className="object-cover object-top"
             />
 
-            <div className="relative bg-black/30 flex flex-col gap-3 w-full h-[80%] items-center justify-center px-4 lg:px-0">
+            <div className="relative bg-black/35 flex flex-col gap-3 w-full h-[80%] items-center justify-center px-4 lg:px-0">
 
                 {/* Stats Row */}
                 <div className="w-full lg:w-[80%] flex flex-col gap-3 lg:flex-row lg:gap-0 items-center justify-center lg:justify-between h-auto lg:h-14 py-2 lg:py-0">
@@ -99,7 +127,11 @@ function Footer() {
                                 {stat.icon}
                                 <div>
                                     <div>
-                                        <span className="font-medium text-lg">{stat.value}</span>
+                                        {stat.target ? (
+                                            <CountUp target={stat.target} suffix={stat.suffix} />
+                                        ) : (
+                                            <span className="font-medium text-lg">{stat.value}</span>
+                                        )}
                                     </div>
                                     <p className="text-sm">{stat.label}</p>
                                 </div>
@@ -127,7 +159,7 @@ function Footer() {
                     </motion.div>
 
                     {/* Contact Info */}
-                    <div className="flex items-center justify-center flex-col gap-1 border-white/10 max-w-[360px] mx-auto lg:mx-0">
+                    <div className="flex items-start justify-center flex-col gap-1 border-white/10 max-w-[360px] mx-auto lg:mx-0">
                         {contactItems.map((item, i) => (
                             <motion.div
                                 key={item.text}
