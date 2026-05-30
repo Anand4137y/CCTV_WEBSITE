@@ -108,7 +108,8 @@ function Footer() {
                                 <span className="font-bold text-2xl">Secure</span>
                                 <span className="font-bold text-2xl text-red-500">Vision</span>
                             </div>
-                            <p className="text-sm">Solution Security Systems</p>
+                            <p className="text-sm text-center font-bold">with</p>
+                            <p className="text-sm font-bold">Solution Security Systems</p>
                         </div>
                     </motion.div>
 
@@ -185,7 +186,8 @@ function Footer() {
                         viewport={{ once: true }}
                         custom={10}
                     >
-                        <motion.button
+                        <motion.a
+                        href="tel:+919846222512"
                             className="w-full max-w-[260px] flex cursor-pointer items-center justify-center gap-2 text-white font-bold text-base tracking-widest uppercase py-3 rounded-lg border-2 border-red-500 shadow-lg px-6"
                             whileHover={{ scale: 1.04 }}
                             whileTap={{ scale: 0.97 }}
@@ -193,7 +195,7 @@ function Footer() {
                         >
                             <FaPhone className="text-lg" />
                             Call Now
-                        </motion.button>
+                        </motion.a>
                     </motion.div>
 
                 </div>

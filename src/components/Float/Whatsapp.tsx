@@ -19,7 +19,7 @@ function Whatsapp() {
         <div className="fixed bottom-6 right-6 z-50">
 
             <motion.a
-                href="https://wa.me/917994558194"
+                href="https://wa.me/919846222512"
                 target="_blank"
                 rel="noopener noreferrer"
                 animate={{ y: [0, -12, 0], opacity: 1 }}
