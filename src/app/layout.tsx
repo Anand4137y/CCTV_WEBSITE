@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Best CCTV Installation in Kottayam | Solution Security Systems",
+  title: "CCTV Installation in Kottayam | Solution Security Systems",
   description: "Affordable and professional CCTV installation services in Kottayam. Home, office & shop security systems with 24/7 support. Call now!",
   icons: "/favicon.ico",
 };
