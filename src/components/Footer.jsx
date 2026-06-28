@@ -44,7 +44,7 @@ const statsData = [
 
 const contactItems = [
     { icon: <FaLocationDot className="text-white text-lg shrink-0" />, text: "Kottayam, Kerala" },
-    { icon: <FaPhone className="text-white text-lg shrink-0" />, text: "+91 95795 45770" },
+    { icon: <FaPhone className="text-white text-lg shrink-0" />, text: "+91 9846222512" },
     { icon: <FaEnvelope className="text-white text-lg shrink-0" />, text: "solutionsply2025@gmail.com" },
     { icon: <FaRegClock className="text-white text-lg shrink-0" />, text: "Mon–Sat: 9:00 AM – 05:00 PM" },
 ];
